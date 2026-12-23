@@ -50,24 +50,25 @@
 在路由器 SSH 中执行：
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/cheneylaw/luci-theme-lusion/main/install.sh | sh
+wget -qO- https://raw.githubusercontent.com/yousalovehanser/luci-theme-lusion/main/install.sh | sh
 ```
 
 如果固件没有 `wget` 或需要强制走 HTTPS，可先下载再执行：
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/cheneylaw/luci-theme-lusion/main/install.sh -o /tmp/install.sh
+curl -fsSL https://raw.githubusercontent.com/yousalovehanser/luci-theme-lusion/main/install.sh -o /tmp/install.sh
 sh /tmp/install.sh
 ```
 
-脚本会：解析最新 Release → 下载 `luci-theme-lusion_<ver>-1_all.ipk` → 用 `opkg` 安装（如果固件用 `apk` 或无 `opkg`，自动改为解包 `lusion-files-v<ver>.tar.gz` 到 `/`）→ 注册主题并切为默认 → 清理 LuCI 缓存并重载 `rpcd`。
+脚本会：从本 fork 下载 `main` 分支源码包（`--version` 则下载对应 tag）→ 按主题布局把静态资源、页面脚本、模板与 `root/` 文件复制到 `/`（已有 `/etc/config/lusion` 会自动保留）→ 注册主题并切为默认 → 清理 LuCI 缓存并重载 `rpcd`。
 
 常用参数：
 
 | 参数 | 作用 |
 | --- | --- |
-| `--version v0.1.0` | 安装指定版本（默认 latest） |
-| `--files` | 跳过 `opkg`，直接以文件方式覆盖安装（适用于 apk 固件的 ImmortalWrt 24.10+/25.x，或想重装相同版本时） |
+| `--version v0.2.3` | 安装指定 tag（默认 main 分支） |
+| `--branch <name>` | 指定分支（默认 `main`） |
+| `--files` | 兼容旧参数，当前始终以文件方式覆盖安装 |
 | `--no-enable` | 只安装 / 升级，不切换当前主题（之后可在 系统 → 系统 → 语言和界面 中选择 Lusion） |
 | `--uninstall` | 卸载 Lusion 并把主题切回 bootstrap / argon |
 
@@ -75,20 +76,20 @@ sh /tmp/install.sh
 
 ```sh
 # 指定版本
-wget -qO- https://raw.githubusercontent.com/cheneylaw/luci-theme-lusion/main/install.sh | sh -s -- --version v0.1.0
+wget -qO- https://raw.githubusercontent.com/yousalovehanser/luci-theme-lusion/main/install.sh | sh -s -- --version v0.2.3
 
 # 文件方式覆盖安装 / 重装
-wget -qO- https://raw.githubusercontent.com/cheneylaw/luci-theme-lusion/main/install.sh | sh -s -- --files
+wget -qO- https://raw.githubusercontent.com/yousalovehanser/luci-theme-lusion/main/install.sh | sh -s -- --files
 
 # 卸载
-wget -qO- https://raw.githubusercontent.com/cheneylaw/luci-theme-lusion/main/install.sh | sh -s -- --uninstall
+wget -qO- https://raw.githubusercontent.com/yousalovehanser/luci-theme-lusion/main/install.sh | sh -s -- --uninstall
 ```
 
 安装完成后：**强制刷新浏览器（Ctrl+F5）并重新登录一次 LuCI**，进入 `系统 → Lusion 主页` 或直接访问 `/cgi-bin/luci/admin/lusion/overview`。
 
 ### 方式二：手动安装（opkg / apk）
 
-在 [Releases](https://github.com/cheneylaw/luci-theme-lusion/releases) 页面下载对应安装包传到路由器 `/tmp`：
+将自行构建的安装包或文件包传到路由器 `/tmp`：
 
 ```sh
 # opkg 固件（OpenWrt 24.10 及更早）
@@ -107,7 +108,7 @@ rm -rf /tmp/luci-indexcache* /tmp/luci-modulecache; /etc/init.d/rpcd reload; /et
 
 ```sh
 cd package/luci-themes   # 或 feeds/luci/themes 对应目录
-git clone https://github.com/cheneylaw/luci-theme-lusion.git
+git clone https://github.com/yousalovehanser/luci-theme-lusion.git
 ```
 
 然后 `make menuconfig` → `LuCI → Themes → luci-theme-lusion` 选中即可（`Makefile` 已按 OpenWrt 包规范编写，含 `postinst/postrm/conffiles`）。

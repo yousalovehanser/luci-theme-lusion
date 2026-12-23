@@ -1110,14 +1110,14 @@ function collect(fast) {
 		boardInfo(),
 		cachedCall('info', 3000, function () { return callInfo().catch(function () { return null; }); }),
 		cachedCall('ifaces', 6000, function () { return callIfaces().catch(function () { return null; }); }),
-		cachedCall('devices', 15000, function () { return callDevices().catch(function () { return null; }); }),
-		cachedCall('leases', 15000, function () { return callLeases(); }),
+		cachedCall('devices', 10000, function () { return callDevices().catch(function () { return null; }); }),
+		cachedCall('leases', 10000, function () { return callLeases(); }),
 		readText('/proc/stat'),
 		readText('/proc/meminfo'),
 		readText('/proc/net/dev'),
 		readText('/proc/sys/net/netfilter/nf_conntrack_count'),
 		readText('/proc/sys/net/netfilter/nf_conntrack_max'),
-		cachedCall('temp', 5000, function () {
+		cachedCall('temp', 10000, function () {
 			return readTemps().then(function (t) {
 				if (t != null) return t;
 				return fs.exec('/usr/libexec/lusion-temp').catch(function () { return null; }).then(parseTempRes);
@@ -1125,9 +1125,9 @@ function collect(fast) {
 		}),
 		cachedCall('pon', 10000, function () { return fs.exec('/usr/libexec/lusion-pon'); }),
 		fast ? Promise.resolve(null) : cachedCall('traffic', clientTrafficTtl(), function () { return callTraffic(); }),
-		fast ? Promise.resolve(null) : cachedCall('wired', 60000, function () { return callWired(); }),
-		fast ? Promise.resolve(null) : cachedCall('usb', 60000, function () { return fs.exec('/usr/libexec/lusion-usb'); }),
-		cachedCall('wifi', 30000, function () { return fs.exec('/usr/libexec/lusion-wifi'); }),
+		fast ? Promise.resolve(null) : cachedCall('wired', 30000, function () { return callWired(); }),
+		fast ? Promise.resolve(null) : cachedCall('usb', 30000, function () { return fs.exec('/usr/libexec/lusion-usb'); }),
+		cachedCall('wifi', 15000, function () { return fs.exec('/usr/libexec/lusion-wifi'); }),
 		readText('/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq'),
 		fast ? Promise.resolve(null) : cachedCall('wifiTemp', 15000, function () { return fs.exec('/usr/libexec/lusion-wifi-temp'); }),
 		Promise.resolve(null),
