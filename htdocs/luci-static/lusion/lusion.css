@@ -2817,7 +2817,6 @@ body.lang_en .ls-hw-cpu-model { overflow: hidden; text-overflow: ellipsis; }
 .ls-path-extra-head { display: flex; align-items: baseline; justify-content: flex-start; gap: 6px; min-width: 0; font-size: 11px; }
 .ls-path-extra-head .k { font-weight: 700; color: var(--ls-text-2); flex: none; }
 .ls-path-extra-head .ip { color: var(--ls-text); font-size: 11px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ls-path-extra-head .ls-path-tag { margin-left: auto; }
 .ls-path-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0 10px; min-width: 0; }
 .ls-path-wire { position: relative; width: 100%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--ls-line), var(--ls-accent)); }
 .ls-path-wire::after { content: ''; position: absolute; right: -1px; top: 50%; width: 5px; height: 5px; border-top: 2px solid var(--ls-accent); border-right: 2px solid var(--ls-accent); transform: translateY(-50%) rotate(45deg); }
